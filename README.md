@@ -88,9 +88,30 @@ npm run dev
 - `npm run eval` — Full scored evaluation with the privacy audit (needs Google Chrome installed locally)
 - `npm run fetch-osm` — Regenerate `public/data/umb-campus.geojson` from the OpenStreetMap API and City of Boston open data
 
+## Project Structure
+
+```text
+.
+├── src/                     # App code: scene, buildings, routing graph, schedule parsing
+│   └── __tests__/           # Vitest unit tests
+├── public/                  # Static assets: campus GeoJSON, icons, manifest, service worker
+├── scripts/fetch-osm.mjs    # Rebuilds public/data/umb-campus.geojson from OSM and BPDA data
+├── eval/                    # Headless Chrome evaluation: fixtures, reference photos, scorer
+├── docs/screenshots/        # README screenshots and demo GIF
+├── index.html               # Vite entry HTML
+├── vite.config.ts
+└── tsconfig.json
+```
+
+`program.md` steers the autoresearch loop and `results.tsv` records each experiment's score.
+
+## Contributing
+
+Issues and pull requests are welcome. Run `npm run typecheck`, `npm test`, and `npm run build` before opening a PR. `npm run eval` needs a local Google Chrome install.
+
 ## Data Attribution & License
 
 - Map & building geometry: **(c) OpenStreetMap contributors, ODbL** (fetched via OpenStreetMap API and committed statically in `public/data/umb-campus.geojson`).
 - Building height reference: **City of Boston Planning Department (BPDA) 2010 LiDAR `Boston_Buildings` FeatureServer Layer 9** (public open data) and OpenStreetMap `building:levels`.
 - Reference evaluation photographs (`eval/reference/photos/`): **Wikimedia Commons** (CC BY 4.0 and CC BY-SA 4.0 — **not** covered by the MIT license; see [`eval/reference/photos/ATTRIBUTION.md`](eval/reference/photos/ATTRIBUTION.md) for authors, source URLs, and downscale modifications).
-- Application source code: **MIT License** — see [LICENSE](LICENSE).
+- Application source code: **[MIT](LICENSE) © Steve Defendre**. The data and photos above keep their own licenses.

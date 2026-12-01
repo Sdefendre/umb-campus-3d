@@ -2,6 +2,7 @@
   "name": "umb-campus-3d",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "description": "Phone-first 3D UMass Boston campus wayfinding PWA in three.js",
   "scripts": {
