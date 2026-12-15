@@ -73,8 +73,10 @@ Room and location strings are matched client-side to UMass Boston buildings:
 
 ## Local Development
 
+Use the committed lockfile for a reproducible install.
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
