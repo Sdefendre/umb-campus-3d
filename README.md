@@ -62,14 +62,14 @@ Room and location strings are matched client-side to UMass Boston buildings:
 
 | Building | Short Code | Recognized Names & Room Prefixes |
 | --- | --- | --- |
-| Healey Library | `HL` | `Healey Library`, `Healey`, `Joseph P. Healey Library`, `Library`, `HL`, `ULIB`, `L-…` |
+| Healey Library | `HL` | `Healey Library`, `Healey`, `Joseph P. Healey Library`, `University Library`, `UMB Library`, `Library <room>`, `HL`, `ULIB`, `L-…` |
 | Wheatley Hall | `W` | `Wheatley Hall`, `Wheatley`, `WH`, `W-…` |
 | McCormack Hall | `M` | `McCormack Hall`, `McCormack`, `Mc Cormack`, `MCC`, `MC`, `M-…` |
 | University Hall | `UH` | `University Hall`, `Univ Hall`, `UHall`, `U-Hall`, `U Hall`, `UH`, `U-…` |
 | Integrated Sciences Complex | `ISC` | `Integrated Sciences Complex`, `Integrated Science Complex`, `Integrated Sciences`, `Sciences Complex`, `ISC` |
 | Campus Center | `CC` | `Campus Center`, `Campus Ctr`, `Student Center`, `CC` |
 | Quinn Administration Building | `Q` | `Quinn Administration Building`, `Quinn Administration`, `Quinn Admin`, `Quinn`, `QA`, `QAB`, `Q-…` |
-| Clark Athletic Center | `CAC` | `Clark Athletic Center`, `Clark Athletic`, `Clark Center`, `Athletic Center`, `Beacon Fitness`, `CAC`, `Gym` |
+| Clark Athletic Center | `CAC` | `Clark Athletic Center`, `Clark Athletic`, `Clark Center`, `Athletic Center`, `Beacon Fitness`, `Clark Gym`, `CAC`, `CLARK` |
 
 ## Local Development
 
