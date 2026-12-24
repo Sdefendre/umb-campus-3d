@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { findNextClass, leaveAdvice, parseMeetingDays, parseStartMinutes } from '../nextClass';
+import { parseTextSchedule } from '../schedule';
 import type { ClassItem } from '../types';
 
 const item = (id: string, daysLabel: string, timeLabel: string, buildingId: string | null = 'mccormack'): ClassItem => ({
@@ -23,6 +24,14 @@ describe('parseMeetingDays', () => {
     ['TR', [2, 4]],
     ['T/Th', [2, 4]],
     ['M/W', [1, 3]],
+    ['mwf', [1, 3, 5]],
+    ['tuth', [2, 4]],
+    ['tr', [2, 4]],
+    ['T/th', [2, 4]],
+    ['mowefr', [1, 3, 5]],
+    ['MonWedFri', [1, 3, 5]],
+    ['TueThu', [2, 4]],
+    ['TBA', []],
     ['Saturday', [6]],
     ['', []],
   ])('%s', (label, days) => {
@@ -74,6 +83,14 @@ describe('findNextClass', () => {
 
   it('returns null when no class has parseable days and times', () => {
     expect(findNextClass([item('x', '', 'TBA')], wed9)).toBeNull();
+  });
+
+  it('finds the next class from lowercase day tokens parsed by parseTextSchedule', () => {
+    const parsed = parseTextSchedule('CS 240 | mwf 10:00 AM | M-01-0408');
+    const next = findNextClass(parsed, wed9);
+    expect(next).not.toBeNull();
+    expect(next!.item.buildingId).toBe('mccormack');
+    expect(next!.startsAt).toEqual(new Date(2026, 10, 25, 10, 0));
   });
 });
 

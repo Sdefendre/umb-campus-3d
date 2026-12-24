@@ -7,34 +7,58 @@ export function walkMinutes(distanceMeters: number): number {
   return Math.max(1, Math.round(distanceMeters / WALK_METERS_PER_MIN));
 }
 
-const FULL_DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
-const TWO_LETTER: Record<string, number> = { Su: 0, Mo: 1, Tu: 2, We: 3, Th: 4, Fr: 5, Sa: 6 };
-const ONE_LETTER: Record<string, number> = { U: 0, M: 1, T: 2, W: 3, R: 4, F: 5, S: 6 };
+const FULL_DAY_PATTERNS: readonly [RegExp, number][] = [
+  [/^sun(?:day)?$/i, 0],
+  [/^mon(?:day)?$/i, 1],
+  [/^tue(?:s(?:day)?)?$/i, 2],
+  [/^wed(?:nesday)?$/i, 3],
+  [/^thu(?:r(?:s(?:day)?)?)?$/i, 4],
+  [/^fri(?:day)?$/i, 5],
+  [/^sat(?:urday)?$/i, 6],
+];
+const THREE_LETTER: Record<string, number> = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 };
+const TWO_LETTER: Record<string, number> = { su: 0, mo: 1, tu: 2, we: 3, th: 4, fr: 5, sa: 6 };
+const ONE_LETTER: Record<string, number> = { u: 0, m: 1, t: 2, w: 3, r: 4, f: 5, s: 6 };
 
 /**
  * Converts a day label to JS weekday numbers (0 = Sunday). Handles "Mon/Wed/Fri",
- * "MoWeFr", "TuTh", "MWF", "TR", "T/Th" and "M/W".
+ * "MoWeFr", "TuTh", "MWF", "TR", "T/Th", "M/W", case-insensitive variants, and
+ * concatenated 3-letter tokens like "MonWedFri".
  */
 export function parseMeetingDays(label: string): number[] {
   const days = new Set<number>();
   for (const token of label.split(/[/,\s]+/).filter(Boolean)) {
-    const full = FULL_DAYS.indexOf(token.slice(0, 3).toLowerCase());
-    if (full >= 0 && /^[a-z]{3,}$/i.test(token)) {
-      days.add(full);
+    const fullMatch = FULL_DAY_PATTERNS.find(([rx]) => rx.test(token));
+    if (fullMatch) {
+      days.add(fullMatch[1]);
       continue;
     }
-    let rest = token;
+    const parsed: number[] = [];
+    let valid = true;
+    let rest = token.toLowerCase();
     while (rest.length > 0) {
+      const three = THREE_LETTER[rest.slice(0, 3)];
+      if (three !== undefined) {
+        parsed.push(three);
+        rest = rest.slice(3);
+        continue;
+      }
       const two = TWO_LETTER[rest.slice(0, 2)];
       if (two !== undefined) {
-        days.add(two);
+        parsed.push(two);
         rest = rest.slice(2);
         continue;
       }
       const one = ONE_LETTER[rest[0]];
-      if (one === undefined) break;
-      days.add(one);
+      if (one === undefined) {
+        valid = false;
+        break;
+      }
+      parsed.push(one);
       rest = rest.slice(1);
+    }
+    if (valid) {
+      for (const d of parsed) days.add(d);
     }
   }
   return [...days].sort((a, b) => a - b);
